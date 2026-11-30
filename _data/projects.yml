@@ -1,7 +1,7 @@
 - id: tephra
   title: Tephra
   tagline: eBPF runtime threat detection for Kubernetes nodes
-  repo: https://github.com/Naved124/Tephra
+  repo: https://github.com/tephrasec/tephra
   writeup: https://navedkhan.dev/notes/building-tephra-day-1/
   stack: [Go, eBPF (C), Kubernetes, Loki, Grafana]
   summary: >-
@@ -9,7 +9,7 @@
     kernel; a Go agent ties every event to its pod, runs detection rules and
     ships alerts to Grafana.
   stats:
-    - { value: "36", label: "detection rules" }
+    - { value: "37", label: "detection rules" }
     - { value: "22", label: "attack techniques caught in the lab" }
     - { value: "27", label: "evasion attempts measured" }
   points:
@@ -17,8 +17,9 @@
     - Runs unprivileged — four capabilities (BPF, PERFMON, SYS_PTRACE, SYS_RESOURCE) and a read-only root filesystem.
     - Recognises the container runtime by device and inode, not by path or command line, so a copied binary can't borrow its exemptions.
     - Correlation rules link events within a pod — a file fetched and then executed, or a service-account token read followed by a call to the Kubernetes API.
-    - Six rules can block as well as alert (off by default).
-    - "Honest about its gaps: a coverage report shows what the attack harness caught, and an evasion report documents the techniques that still get past it: 5 of 27 in the latest run."
+    - Six rules can block as well as alert (off by default), and while the agent is killed or frozen the kernel itself refuses a short list of follow-up moves, such as reading /etc/shadow.
+    - Released as v0.1.0-rc.1 with cosign-signed images and a Helm chart; site and docs at tephrasec.tech.
+    - "Honest about its gaps: a coverage report shows what the attack harness caught, and an evasion report documents the techniques that still get past it: in the last full run on Linux 5.15, 4 of 27 got past and 1 was caught only partly."
 
 - id: fulgurite
   title: Fulgurite
