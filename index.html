@@ -1,101 +1,118 @@
 ---
-title: Home
+title: Portfolio
+description: >-
+  MD Naved Raja Khan. Found 6 high-severity vulnerabilities in AI
+  infrastructure, built a kernel threat sensor and attacked it 27 times, and is
+  writing a decompiler that admits when it's guessing. Still an undergraduate.
 ---
+{%- assign tephra = site.data.projects | where: "id", "tephra" | first -%}
+{%- assign fulgurite = site.data.projects | where: "id", "fulgurite" | first -%}
+{%- assign vuln_total = 0 -%}{%- for a in site.data.advisories -%}{%- assign vuln_total = vuln_total | plus: a.count -%}{%- endfor -%}
 
-<section class="hero" id="top">
-  <p class="eyebrow reveal">B.Tech CSE · 4th year · Indore</p>
-  <h1 class="hero-name"><span data-scramble>MD Naved</span><br><span data-scramble>Raja Khan</span></h1>
-  <p class="hero-role reveal">security researcher &amp; systems programmer, <span class="accent">in progress</span><span class="caret" aria-hidden="true"></span></p>
-  <p class="hero-lede reveal">
-    I build low-level security tools, then try to break them before anyone else does:
-    an eBPF runtime sensor for Kubernetes, a decompiler in Rust, a log investigator that
-    rebuilds an attack timeline, tested KQL detections and scoped recon automation. Each
-    one ships with what it misses written down, not just what it catches.
-  </p>
-  <div class="hero-actions reveal">
-    <a class="btn btn-primary magnetic" href="#work"><span>see the work</span><span class="btn-arrow" aria-hidden="true">&darr;</span></a>
-    <a class="btn magnetic" href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener"><span>github</span><span class="btn-arrow" aria-hidden="true">&nearr;</span></a>
-    <a class="btn magnetic" href="mailto:{{ site.email }}"><span>email me</span><span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
-  </div>
-</section>
-
-<section id="work" class="section">
-  <h2 class="section-head reveal"><span class="section-num">01</span>selected work</h2>
-
-  <div class="projects">
-  {% for p in site.data.projects %}
-    <article class="card reveal" id="{{ p.id }}">
-      <div class="card-top">
-        <span class="card-num">{{ forloop.index | prepend: "0" | slice: -2, 2 }}</span>
-        <a class="card-repo" href="{{ p.repo }}" target="_blank" rel="noopener" aria-label="{{ p.title }} on GitHub">repo &nearr;</a>
-      </div>
-      <h3 class="card-title glitch" data-text="{{ p.title }}">{{ p.title }}</h3>
-      <p class="card-tagline">{{ p.tagline }}</p>
-      <p class="card-summary">{{ p.summary }}</p>
-      <ul class="stats">
-        {% for s in p.stats %}<li><span class="stat-val" data-count="{{ s.value }}">{{ s.value }}</span><span class="stat-label">{{ s.label }}</span></li>{% endfor %}
-      </ul>
-      <ul class="chips" aria-label="Stack">
-        {% for t in p.stack %}<li>{{ t }}</li>{% endfor %}
-      </ul>
-      <button class="card-toggle" type="button" aria-expanded="false" aria-controls="{{ p.id }}-detail">
-        <span class="toggle-label">how it works</span><span class="toggle-icon" aria-hidden="true"></span>
-      </button>
-      <div class="card-detail" id="{{ p.id }}-detail">
-        <div class="card-detail-inner">
-          <ul class="points">
-            {% for pt in p.points %}<li>{{ pt }}</li>{% endfor %}
-          </ul>
-          <a class="btn btn-small magnetic" href="{{ p.repo }}" target="_blank" rel="noopener"><span>read the code</span><span class="btn-arrow" aria-hidden="true">&nearr;</span></a>
-          {% if p.writeup %}<a class="btn btn-small magnetic" href="{{ p.writeup }}"><span>read the write-up</span><span class="btn-arrow" aria-hidden="true">&nearr;</span></a>{% endif %}
-        </div>
-      </div>
-    </article>
-  {% endfor %}
-  </div>
-</section>
-
-<section id="stack" class="section">
-  <h2 class="section-head reveal"><span class="section-num">02</span>stack</h2>
-  <div class="stack-grid">
-    <div class="stack-col reveal">
-      <h3>detection &amp; response</h3>
-      <ul class="chips"><li>eBPF</li><li>KQL / Microsoft Sentinel</li><li>MITRE ATT&amp;CK</li><li>CloudTrail</li><li>Grafana + Loki</li></ul>
-    </div>
-    <div class="stack-col reveal">
-      <h3>offensive &amp; binaries</h3>
-      <ul class="chips"><li>Nmap</li><li>Burp Suite</li><li>Metasploit</li><li>Binary analysis</li><li>Fuzzing</li></ul>
-    </div>
-    <div class="stack-col reveal">
-      <h3>cloud &amp; infra</h3>
-      <ul class="chips"><li>AWS — EC2, VPC, IAM, EKS, SSM</li><li>Terraform</li><li>Docker</li><li>Kubernetes</li><li>GitHub Actions</li></ul>
-    </div>
-    <div class="stack-col reveal">
-      <h3>languages</h3>
-      <ul class="chips"><li>C</li><li>Go</li><li>Rust</li><li>Python</li><li>Bash</li></ul>
-    </div>
-  </div>
-</section>
-
-<section id="notes" class="section">
-  <h2 class="section-head reveal"><span class="section-num">03</span>notes</h2>
-  <ol class="timeline">
-    <li class="reveal"><span class="t-when">2023 – 2027</span><span class="t-what"><strong>B.Tech, Computer Science and Engineering</strong> — Prestige Institute of Engineering, Management and Research</span></li>
-    <li class="reveal"><span class="t-when">Oct 2025</span><span class="t-what"><strong>SOC Core Skills with John Strand</strong> — Antisyphon Training (BHIS), 16 hours</span></li>
-    <li class="reveal"><span class="t-when">Sep 2025</span><span class="t-what"><strong>Offensive Security Operations</strong> — Cybrary</span></li>
-    <li class="reveal"><span class="t-when">cert</span><span class="t-what"><strong>Google Cybersecurity Professional Certificate</strong> — Coursera</span></li>
-    <li class="reveal"><span class="t-when">ongoing</span><span class="t-what"><strong>Bronze &amp; Silver badges</strong> — HackTheBox Seasonal machines</span></li>
-  </ol>
-</section>
-
-<section id="contact" class="section contact">
-  <h2 class="section-head reveal"><span class="section-num">04</span>contact</h2>
-  <p class="contact-big reveal"><a class="magnetic-text" href="mailto:{{ site.email }}">{{ site.email }}</a></p>
-  <ul class="contact-links reveal">
-    <li><a class="btn magnetic" href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener"><span>github</span><span class="btn-arrow" aria-hidden="true">&nearr;</span></a></li>
-    <li><a class="btn magnetic" href="{{ site.linkedin_url }}" target="_blank" rel="noopener"><span>linkedin</span><span class="btn-arrow" aria-hidden="true">&nearr;</span></a></li>
-    <li><a class="btn magnetic" href="{{ site.x_url }}" target="_blank" rel="noopener"><span>x</span><span class="btn-arrow" aria-hidden="true">&nearr;</span></a></li>
-    <li><a class="btn magnetic" href="{{ site.orcid_url }}" target="_blank" rel="noopener"><span>orcid</span><span class="btn-arrow" aria-hidden="true">&nearr;</span></a></li>
-    <li><a class="btn magnetic" href="{{ site.blog_url }}"><span>security notes</span><span class="btn-arrow" aria-hidden="true">&nearr;</span></a></li>
+<section class="first" aria-label="Introduction">
+  <ul class="facts">
+    <li>Found {{ vuln_total }} high-severity vulnerabilities in AI infrastructure.</li>
+    <li>Built a kernel threat sensor, <span>then attacked it 27 times.</span></li>
+    <li>Writing a decompiler <span>that admits when it's guessing.</span></li>
+    <li class="last">Still an undergraduate.</li>
   </ul>
+  <div class="sign">
+    <div><h1>MD Naved Raja Khan</h1><p>Security research and systems engineering. Open to roles from January 2027.</p></div>
+    <a class="down" href="#disclosures">Scroll for the proof</a>
+  </div>
+</section>
+
+<section class="claim" id="disclosures" aria-labelledby="c1">
+  <h2 id="c1">Found {{ vuln_total }} high-severity vulnerabilities in AI infrastructure.</h2>
+  <div class="proof">
+    <p class="lead">Model-serving frameworks put machine learning models on the network, often with far more access than anyone intended. Each finding was reported with a working, tested proof of concept.</p>
+    <table class="ledger">
+      <thead><tr><th>Project</th><th>Findings</th><th>Severity</th><th>Proof of concept</th><th>Reported</th><th>Status</th></tr></thead>
+      <tbody>
+      {%- for a in site.data.advisories %}
+        <tr>
+          <td><a href="{{ a.url_project }}">{{ a.target }}</a></td>
+          <td>{{ a.count }}</td>
+          <td class="hi">{{ a.severity }}</td>
+          <td>tested</td>
+          <td>{{ a.reported }}</td>
+          <td class="st">{% if a.id %}<a href="{{ a.url }}">{{ a.id }}</a>{% else %}{{ a.status }}{% endif %}</td>
+        </tr>
+      {%- endfor %}
+      </tbody>
+    </table>
+    <p class="aside">Coordinated disclosure: details are published once the fixes ship.</p>
+  </div>
+</section>
+
+<section class="claim" id="systems" aria-labelledby="c2">
+  <h2 id="c2">Built a kernel threat sensor, <span>then attacked it 27 times.</span></h2>
+  <div class="proof">
+    <p class="lead"><strong>Tephra</strong> is runtime threat detection for Kubernetes. fentry, tracepoint and LSM probes watch the kernel; an agent in Go ties every event to its pod and runs the rules. Then a harness of 27 evasion techniques tries to get past it.</p>
+    <dl class="nums">
+      <div><dt>22</dt><dd>attack techniques caught</dd></div>
+      <div><dt>37</dt><dd>detection rules</dd></div>
+      <div><dt>6</dt><dd>rules that block in the kernel</dd></div>
+      <div class="miss"><dt>4 of 27</dt><dd>evasions got past, each one written up</dd></div>
+    </dl>
+    <ul class="built">
+      {%- for b in tephra.built %}<li>{{ b }}</li>{% endfor %}
+    </ul>
+    <p class="links">{% for l in tephra.links %}<a href="{{ l.url }}">{{ l.label }}</a>{% endfor %}<span>Go, eBPF (C), {{ tephra.state }}</span></p>
+  </div>
+</section>
+
+<section class="claim" aria-labelledby="c3">
+  <h2 id="c3">Writing a decompiler <span>that admits when it's guessing.</span></h2>
+  <div class="proof">
+    <p class="lead"><strong>Fulgurite</strong> attaches a confidence and its evidence to every claim it makes. Any line can answer "why does it say this?", all the way down to the bytes, and a guess you reject stays rejected.</p>
+    <dl class="nums">
+      <div><dt>2</dt><dd>architectures, x86-64 and ARM64</dd></div>
+      <div><dt>2</dt><dd>file formats, ELF and PE</dd></div>
+      <div><dt>4</dt><dd>fuzz targets</dd></div>
+      <div class="miss"><dt>M1</dt><dd>function recovery nearly done, not yet measured against IDA</dd></div>
+    </dl>
+    <ul class="built">
+      {%- for b in fulgurite.built %}<li>{{ b }}</li>{% endfor %}
+    </ul>
+    <p class="links">{% for l in fulgurite.links %}<a href="{{ l.url }}">{{ l.label }}</a>{% endfor %}<span>Rust</span></p>
+  </div>
+</section>
+
+<section class="claim" aria-labelledby="c4">
+  <h2 id="c4">And the tools in between.</h2>
+  <div class="proof">
+    <ul class="tools">
+      {%- for p in site.data.projects %}{% if p.id != "tephra" and p.id != "fulgurite" %}
+      <li>
+        <h3><a href="{{ p.links[0].url }}">{{ p.name }}</a></h3>
+        <p>{{ p.what }}</p>
+        <span>{{ p.lang }}</span>
+      </li>
+      {%- endif %}{% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="claim" id="about" aria-labelledby="c5">
+  <h2 id="c5">Still an undergraduate.</h2>
+  <div class="proof">
+    <dl class="cv">
+      <div><dt>Studying</dt><dd>B.Tech, Computer Science and Engineering, 2023 to 2027. Prestige Institute of Engineering, Management and Research, Indore.</dd></div>
+      <div><dt>Open source</dt><dd>Package maintainer in nixpkgs and a member of the NixOS GitHub organisation.</dd></div>
+      <div><dt>Internship</dt><dd>Data science intern at Sabudh Foundation, Jan to Jun 2025. Deep learning for 3D clothing geometry in a virtual try-on model.</dd></div>
+      <div><dt>Writing</dt><dd><a href="{{ site.blog_url }}/">navedkhan.dev</a>: a day-by-day build log of Tephra, failures included.</dd></div>
+      <div><dt>Practice</dt><dd>Hack The Box, Skilled rank. Bronze and Silver seasonal badges.</dd></div>
+      <div><dt>Training</dt><dd>SOC Core Skills with John Strand, Antisyphon Training (Oct 2025). Offensive Security Operations, Cybrary (Sep 2025). Google Cybersecurity Professional Certificate.</dd></div>
+      <div><dt>Works in</dt><dd>C, Go, Rust, Python, Bash. eBPF, ELF and PE internals, KQL. Linux daily for 4 years; Kubernetes, Docker, AWS, Terraform.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="claim" id="contact" aria-labelledby="c6">
+  <h2 id="c6">Hiring for security research or engineering?</h2>
+  <div class="proof">
+    <p class="mail"><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+    <p class="links"><a href="https://github.com/{{ site.github_username }}" rel="me">GitHub</a><a href="{{ site.linkedin_url }}" rel="me">LinkedIn</a><a href="{{ site.x_url }}" rel="me">X</a><a href="{{ site.orcid_url }}" rel="me">ORCID</a><a href="{{ site.htb_url }}" rel="me">Hack The Box</a></p>
+  </div>
 </section>

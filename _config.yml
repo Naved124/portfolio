@@ -1,13 +1,14 @@
 title: MD Naved Raja Khan
 description: >-
-  Security researcher & systems programmer: low-level security tools (an eBPF
-  runtime sensor, a decompiler, log investigation, tested KQL detections), each
-  measured for what it misses.
+  Found 6 high-severity vulnerabilities in AI infrastructure. Built a kernel
+  threat sensor, then attacked it 27 times. Writing a decompiler that admits
+  when it's guessing. Still an undergraduate.
 email: navedk6263@gmail.com
 github_username: Naved124
 linkedin_url: https://www.linkedin.com/in/md-naved-raja-khan-5102a52a0
 blog_url: https://navedkhan.dev
 orcid_url: https://orcid.org/0009-0004-0426-2822
+htb_url: https://profile.hackthebox.com/profile/019fff3f-1f44-7340-a937-47140f1f94a2
 x_url: https://x.com/navedsec
 
 markdown: kramdown
@@ -21,6 +22,7 @@ lang: en_US
 author:
   name: MD Naved Raja Khan
   url: https://navedkhan.dev
+  twitter: navedsec
 twitter:
   username: navedsec
   card: summary_large_image
@@ -49,7 +51,7 @@ defaults:
         path: /assets/portfolio-card.png
         width: 1200
         height: 630
-        alt: MD Naved Raja Khan, security researcher and systems programmer
+        alt: MD Naved Raja Khan, security research and systems engineering
 
 exclude:
   - Gemfile

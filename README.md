@@ -1,16 +1,8 @@
-# Portfolio Site
+# Portfolio
 
-Hand-built Jekyll portfolio, no theme gem. Deployed to GitHub Pages with GitHub Actions.
+The one-page portfolio at https://navedkhan.dev/portfolio/. Hand-built Jekyll, no theme gem, deployed to GitHub Pages with GitHub Actions.
 
-Content shows first and works with JavaScript off; the motion sits on top:
-
-- name decodes on load, sections reveal as they scroll into view, stats count up
-- buttons with a magnetic pull and a fill wipe, a cursor spotlight and glitch on project cards
-- project cards expand into a short "how it works" breakdown
-- scroll progress bar and active-section highlight in the nav
-- a hidden shell: press `~` (or the footer hint) and type `help`
-- light / dark theme, remembered per browser
-- `prefers-reduced-motion` turns every animation off
+The first screen states four facts. Every section after it opens with one of those facts and then shows the proof. Dark only, one typeface (Geist), and one piece of motion: the four facts arrive in turn on load (off with reduced motion).
 
 ## Local development
 
@@ -19,16 +11,19 @@ bundle install
 bundle exec jekyll serve
 ```
 
-Then open http://localhost:4000
+Then open http://localhost:4000/portfolio/
+
+## Updating
+
+- `_data/advisories.yml`: one entry per project reported to. While a report is in triage only the target, count, severity and status show. Once published, add `id` (GHSA or CVE) and `url` and the status column links to it. The "Found N" count on the page is the sum of `count`.
+- `_data/projects.yml`: Tephra and Fulgurite use `built` and `links`; the other projects show `name`, `what`, `lang` and their first link.
+- `index.html`: the claims, the numbers, and the About list.
+- `assets/portfolio-card.png`: the link preview (1200x630).
 
 ## Structure
 
-- `_config.yml` — site metadata and contact links
-- `_data/projects.yml` — the project list: title, tagline, stack, stats, summary and detail points
-- `index.html` — the page (hero, work, stack, notes, contact)
-- `_layouts/default.html` — shell: nav, footer, terminal overlay, theme bootstrap
-- `assets/css/style.css` — all styles; CSS custom properties drive both themes
-- `assets/js/site.js` — reveals, magnetic buttons, card expand, terminal, theme toggle
-- `.github/workflows/jekyll.yml` — builds and deploys to Pages on every push to `main`
-
-To add or reorder projects, edit `_data/projects.yml`; the page and the shell's `ls projects` both read from it.
+- `_config.yml`: site metadata and contact links
+- `_layouts/default.html`: top bar and footer
+- `assets/css/style.css`: all styles
+- `assets/fonts/geist/`: Geist and Geist Mono (SIL OFL 1.1)
+- `.github/workflows/jekyll.yml`: builds and deploys to Pages on every push to `main`
